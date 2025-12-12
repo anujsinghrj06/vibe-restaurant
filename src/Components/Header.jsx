@@ -1,12 +1,18 @@
-import React from "react";
+import React, { useContext } from "react";
 import { LOGO_URL } from "../utils/constants";
 import Login from "./Login";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 const Header = () => {
 
 
     const onlineStatus = useOnlineStatus()
+
+    const data = useContext(UserContext)
+
+    const cartItems = useSelector((store)=>store.cart.item)
     return (
 
         <header className='flex items-center fixed top-0 left-0 bg-pink-200  lg:bg-yellow-200 sm:bg-green-200 shadow-2xl w-full justify-between  text-lg '>
@@ -28,7 +34,10 @@ const Header = () => {
                 <li className="cursor-pointer hover:text-sky-500 hidden md:block ">
                     <Link to="/contact us">Contact us</Link>
                 </li>
-                <li className="cursor-pointer hover:text-sky-500 ">Cart</li>
+                <li className="cursor-pointer hover:text-sky-500 ">{data.userloggedin}</li>
+                <li className="cursor-pointer hover:text-sky-500 "><Link to="/cart">Cart ({cartItems.length})
+                </Link></li>
+                <li clas></li>
                 <Login />
             </ul>
         </header>

@@ -1,7 +1,9 @@
-import React from "react";
+import React, { useContext } from "react";
 import { CDN_URL  } from "../utils/constants"
+import UserContext from "../utils/UserContext";
 const RestaurantCard = (props) => {
     const { resdata } = props;
+    const data = useContext(UserContext)
 
     const {
         name,
@@ -23,6 +25,7 @@ const RestaurantCard = (props) => {
             <h1>{name}</h1>
             <h4>{cuisine}</h4>
             <h1>{rating}</h1>
+            <h1>{data.userloggedin}</h1>
         </div>
     )
 }

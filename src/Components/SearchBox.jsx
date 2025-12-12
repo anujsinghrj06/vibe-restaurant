@@ -12,7 +12,7 @@ const SearchBox = ({ list, setList, originalList }) => {
         
         const filterdrecipes = originalList.filter((res) => res.name.toLowerCase().includes(searchtext.toLowerCase()));
         setList(filterdrecipes)
-    }
+    } 
   return (
     <div>
           <div className="flex items-center  gap-1">

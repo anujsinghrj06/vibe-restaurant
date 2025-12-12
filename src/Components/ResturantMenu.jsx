@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import Shimmer from './Shimmer';
 import { useParams } from 'react-router-dom';
 import useRestaurantMenu from '../utils/useRestaurantMenu';
-
+import { useDispatch } from 'react-redux';
+import { additem } from '../utils/cartSlice';
 
 export default function ResturantMenu() {
   const { resId } = useParams();
@@ -24,10 +25,20 @@ export default function ResturantMenu() {
   
   const handleClick = () => setShowItem(prev => !prev); 
 
+  const dispatch = useDispatch()
+  const handelItem =(recipe)=>{
+ dispatch(additem(recipe))
+  }
+
 
   return (
     <div className="p-6">
       <div className="w-full max-w-3xl bg-gray-200 mx-auto rounded-2xl shadow-2xl p-6">
+
+        <button className='bg-red-800 shadow-2xl px-2 py-2 cursor-pointer rounded-2xl text-white'
+        onClick={()=>handelItem(recipe)}
+        
+        >ADD+</button>
         <div className="cursor-pointer" onClick={handleClick}>
           <h1 className="text-3xl font-bold mb-4">{name}</h1>
 
@@ -54,7 +65,7 @@ export default function ResturantMenu() {
             <p className="mb-4">{recipe.instructions.join(' ')}</p>
           )}
 
-
+     
           <div className="text-sm text-gray-600">Click the card to {showItem ? 'hide' : 'show'} details</div>
         </div>
 
